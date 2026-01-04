@@ -11,7 +11,9 @@ public class Product {
 	}
 
 	public Product(String name, double price, int quantity) {
-		super();
+		if (price < 0 || quantity < 0) {
+            throw new IllegalArgumentException("Price and quantity must be positive");
+        }
 		this.name = name;
 		this.price = price;
 		this.quantity = quantity;
@@ -41,7 +43,13 @@ public class Product {
 		this.quantity = quantity;
 	}
 	
-	public double total(double price,int quantity) {
-		return price * quantity;
+	public double total() {
+		return this.price * this.quantity;
 	}
+
+	public String toCsv() {
+		return name + "," + String.format("%.2f",total());
+	}
+	
+	
 }
