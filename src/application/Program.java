@@ -23,6 +23,15 @@ public class Program {
 		
 		List<Product> list = new ArrayList<>();
 		
+		//cria a pasta out
+		File sourceFile = new File(path);
+		String sourceFolder = sourceFile.getParent();
+		
+		File outDir = new File(sourceFolder + "/out");
+		outDir.mkdir();
+		//cria o caminho para o arquivo summmary.csv
+		String targetPath = sourceFolder + "/out/summary.csv";
+		
 		try(BufferedReader br = new BufferedReader(new FileReader(path))){
 			String line = br.readLine();
 			while(line != null) {
@@ -34,23 +43,15 @@ public class Program {
 				list.add(p);
 				line = br.readLine();
 			}
-		}
-		catch(IOException e) {
-			e.printStackTrace();
-		}
-		//cria a pasta out
-		File sourceFile = new File(path);
-		String sourceFolder = sourceFile.getParent();
-		
-		File outDir = new File(sourceFolder + "/out");
-		outDir.mkdir();
-		//cria o caminho para o arquivo summmary.csv
-		String targetPath = sourceFolder + "/out/summary.csv";
-		
-		try(BufferedWriter bw = new BufferedWriter(new FileWriter(targetPath))){
-			for(Product p : list) {
-				bw.write(p.toCsv());
-				bw.newLine();
+			
+			try(BufferedWriter bw = new BufferedWriter(new FileWriter(targetPath))){
+				for(Product p : list) {
+					bw.write(p.toCsv());
+					bw.newLine();
+				}
+			}
+			catch(IOException e) {
+				e.printStackTrace();
 			}
 		}
 		catch(IOException e) {
